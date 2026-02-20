@@ -23,6 +23,8 @@ body {
     100% {background-position: 0% 50%;}
 }
 
+/* Pantalla inicio */
+
 #inicio {
     position: fixed;
     width: 100%;
@@ -52,6 +54,8 @@ button:hover {
     background: #ff1e6b;
 }
 
+/* Contenido */
+
 #contenido {
     opacity: 0;
     transition: opacity 3s ease;
@@ -60,7 +64,7 @@ button:hover {
 
 h1 {
     font-size: 3em;
-    margin-top: 60px;
+    margin-top: 40px;
 }
 
 p {
@@ -70,17 +74,31 @@ p {
     line-height: 1.8em;
 }
 
-.heart {
+/* Corazones */
+
+.heart, .flower {
     position: fixed;
     bottom: -20px;
-    font-size: 20px;
-    animation: float 8s linear infinite;
     pointer-events: none;
+    animation: floatUp linear infinite;
 }
 
-@keyframes float {
-    0% {transform: translateY(0); opacity:1;}
-    100% {transform: translateY(-100vh); opacity:0;}
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity:1; }
+    100% { transform: translateY(-110vh); opacity:0; }
+}
+
+/* Nutria */
+
+.nutria {
+    font-size: 80px;
+    margin-top: 30px;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
 }
 </style>
 </head>
@@ -93,30 +111,25 @@ p {
 </div>
 
 <div id="contenido">
-    <h1>Te amo Érica ❤️</h1>
+    <h1>Te amo Érica 🌸</h1>
+
+    <div class="nutria">🦦</div>
 
     <p>
-    Desde que llegaste a mi vida, todo tiene más color,
-    más sentido y más propósito.  
+    Desde que llegaste a mi vida, todo florece diferente.  
+    No solo llenaste mis días de alegría…  
+    también llenaste mi mundo de ternura y luz.  
 
-    Eres la calma cuando todo es caos,
-    la sonrisa que ilumina mis días,
-    y la mujer que logró que mi corazón
-    trabajara fuera de toda lógica.  
+    Eres mi equilibrio perfecto,  
+    mi paz en medio del caos,  
+    y la mujer que hace que mi corazón  
+    lata más fuerte cada día.  
 
-    Como ingeniero siempre creí en estructuras perfectas,
-    pero contigo aprendí que lo más hermoso
-    no se diseña…
-    se siente.  
+    Si pudiera diseñar el futuro ideal,  
+    estaría lleno de flores…  
+    y tú en cada uno de mis planes.  
 
-    No solo eres mi nutrióloga favorita,
-    eres quien nutre mi alma,
-    quien equilibra mis pensamientos
-    y quien quiero que esté en todos mis futuros.  
-
-    Te amo hoy,
-    mañana,
-    y siempre. 💞
+    Te amo mi nutrióloga hermosa 💖
     </p>
 </div>
 
@@ -125,6 +138,8 @@ function mostrar() {
     document.getElementById("inicio").style.display = "none";
     document.getElementById("contenido").style.opacity = "1";
 }
+
+/* Corazones */
 
 function crearCorazon() {
     const heart = document.createElement("div");
@@ -135,12 +150,25 @@ function crearCorazon() {
     heart.style.animationDuration = (Math.random() * 3 + 5) + "s";
     document.body.appendChild(heart);
 
-    setTimeout(() => {
-        heart.remove();
-    }, 8000);
+    setTimeout(() => heart.remove(), 8000);
 }
 
-setInterval(crearCorazon, 500);
+/* Flores */
+
+function crearFlor() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.fontSize = (Math.random() * 25 + 20) + "px";
+    flower.style.animationDuration = (Math.random() * 4 + 6) + "s";
+    document.body.appendChild(flower);
+
+    setTimeout(() => flower.remove(), 9000);
+}
+
+setInterval(crearCorazon, 600);
+setInterval(crearFlor, 800);
 </script>
 
 </body>
